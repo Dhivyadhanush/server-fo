@@ -5,12 +5,12 @@ struct SettingsView: View {
     @ObservedObject var store: Store
     @Environment(\.dismiss) private var dismiss
 
-    @AppStorage("serverfo.ssh.host") private var host = "192.168.1.22"
-    @AppStorage("serverfo.ssh.user") private var user = "server1"
+    @AppStorage("serverfo.ssh.host") private var host = ""
+    @AppStorage("serverfo.ssh.user") private var user = ""
     @AppStorage("serverfo.ssh.port") private var port = 22
     @AppStorage("serverfo.ssh.identity") private var identity = ""
-    @AppStorage("serverfo.tailscale.host") private var tailscaleHost = "100.117.187.32"
-    @AppStorage("serverfo.tailscale.user") private var tailscaleUser = "pi"
+    @AppStorage("serverfo.tailscale.host") private var tailscaleHost = ""
+    @AppStorage("serverfo.tailscale.user") private var tailscaleUser = ""
 
     @AppStorage("serverfo.refresh") private var refresh = 30
     @AppStorage("serverfo.sample") private var sample = 5

@@ -11,8 +11,8 @@ struct SSHConfig {
     /// When enabled, the Mac reaches the Pi over Tailscale and the Pi reaches
     /// server1 on its LAN. The final destination stays host/user/port.
     var useTailscale: Bool = false
-    var jumpHost: String = "100.117.187.32"
-    var jumpUser: String = "pi"
+    var jumpHost: String = ""
+    var jumpUser: String = ""
 
     enum Keys {
         static let host = "serverfo.ssh.host"
@@ -27,13 +27,13 @@ struct SSHConfig {
     static func current() -> SSHConfig {
         let defaults = UserDefaults.standard
         return SSHConfig(
-            host: defaults.string(forKey: Keys.host) ?? "192.168.1.22",
-            user: defaults.string(forKey: Keys.user) ?? "server1",
+            host: defaults.string(forKey: Keys.host) ?? "",
+            user: defaults.string(forKey: Keys.user) ?? "",
             port: defaults.integer(forKey: Keys.port) == 0 ? 22 : defaults.integer(forKey: Keys.port),
             identity: defaults.string(forKey: Keys.identity) ?? "",
             useTailscale: defaults.object(forKey: Keys.useTailscale) as? Bool ?? false,
-            jumpHost: defaults.string(forKey: Keys.jumpHost) ?? "100.117.187.32",
-            jumpUser: defaults.string(forKey: Keys.jumpUser) ?? "pi"
+            jumpHost: defaults.string(forKey: Keys.jumpHost) ?? "",
+            jumpUser: defaults.string(forKey: Keys.jumpUser) ?? ""
         )
     }
 

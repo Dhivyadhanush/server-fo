@@ -72,7 +72,7 @@ line by line, and retries the next day if it fails. Nothing else is ever run: no
 
 Server-Fo shells out to the system `/usr/bin/ssh` in batch mode with your existing
 key. There is no agent, no daemon, no password prompt and no key stored by the
-app. The default target is `server1@192.168.1.22`; change it in
+app. There is no default target; set the host and user in
 **Settings → Connection**.
 
 Requirements:
@@ -112,14 +112,14 @@ Connection** — routes the SSH session through Tailscale when you are away from
 the server's LAN:
 
 ```
-Mac  →  pi@100.117.187.32 (Tailscale)  →  server1@192.168.1.22 (LAN)
+Mac  →  pi@<tailscale-ip> (Tailscale)  →  server1@<server-lan-ip> (LAN)
 ```
 
 - The Pi only forwards TCP. The Mac still authenticates directly to `server1`,
   so the Pi does not need its own key for the server.
 - On enable, Server-Fo reads `tailscale status --json` to find the Raspberry
   Pi's current IPv4 tailnet address and saves it as the jump host. The saved
-  address is used if discovery fails (default `100.117.187.32`).
+  address is used if discovery fails; no jump host is preset.
 - The route appears in Settings and as `via Tailscale` in the panel footer. The
   detected IP can be refreshed with **Detect Pi IP**.
 - Leave it off on the server's LAN; turn it on from anywhere Tailscale reaches
@@ -152,7 +152,7 @@ xattr -dr com.apple.quarantine /Applications/Server-Fo.app
 
 Then open **Settings** (gear icon) and check:
 
-1. **Host / User / Port** — defaults to `server1@192.168.1.22:22`.
+1. **Host / User / Port** — enter the host, user and port (22 is the default).
 2. **Identity** — leave empty to use your SSH config/agent, or point at a key.
 3. **Test connection** — should print `ok <hostname> <kernel>`.
 4. **Launch at login** — installed copies add themselves on first launch, so
@@ -302,8 +302,8 @@ A changed host key is a hard failure; the app never accepts it silently. Set up
 the pins once with the same route the app uses:
 
 ```shell
-ssh pi@100.117.187.32
-ssh -J pi@100.117.187.32 server1@192.168.2.206
+ssh pi@<tailscale-ip>
+ssh -J pi@<tailscale-ip> server1@<server-lan-ip>
 ```
 
 Verify the fingerprints out of band before accepting them. Each refresh opens a
@@ -348,7 +348,7 @@ optional GitHub release check.
 
 ## Troubleshooting
 
-**“Could not reach the server.”** Run `ssh server1@192.168.1.22` in Terminal
+**“Could not reach the server.”** Run `ssh server1@<server-lan-ip>` in Terminal
 first. The app cannot answer a password prompt; set up a key
 (`ssh-copy-id`) or an SSH config entry.
 

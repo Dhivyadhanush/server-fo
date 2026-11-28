@@ -134,8 +134,8 @@ All notable changes to Server-Fo. The format follows
 
 - **Tailscale jump-host toggle** in the panel header and Settings → Connection.
   When on, the Mac connects to the Raspberry Pi over Tailscale
-  (`pi@100.117.187.32`) and the Pi forwards the SSH session to
-  `server1@192.168.1.22` on its LAN.
+  (`pi@<tailscale-ip>`) and the Pi forwards the SSH session to
+  `server1@<server-lan-ip>` on its LAN.
 - Tailscale peer discovery: the Pi's current IPv4 tailnet address is read from
   `tailscale status --json`, saved as the jump host, and shown in Settings and
   the footer. The saved address is the fallback when discovery is unavailable.
