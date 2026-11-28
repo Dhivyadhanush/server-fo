@@ -4,6 +4,15 @@ All notable changes to Server-Fo. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases use
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- The Homebrew cask no longer clears the macOS quarantine flag automatically.
+  Ad-hoc-signed builds require an explicit
+  `brew install --cask --no-quarantine server-fo` or a one-time Gatekeeper
+  approval.
+
 ## [1.6.1] — 2026-11-19
 
 ### Fixed

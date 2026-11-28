@@ -11,13 +11,6 @@ cask "server-fo" do
 
   app "Server-Fo.app"
 
-  # Ad-hoc signed, so Gatekeeper cannot verify it. macOS 27 refuses to run a
-  # quarantined copy (the "Not Opened" dialog offers to move it to the Trash),
-  # so clear the download flag the same way --no-quarantine would.
-  postflight_steps do
-    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "/Applications/Server-Fo.app"]
-  end
-
   uninstall quit: "dev.dhanuz.server-fo"
 
   zap trash: [
@@ -25,4 +18,20 @@ cask "server-fo" do
     "~/Library/LaunchAgents/dev.dhanuz.server-fo.plist",
     "~/Library/Preferences/dev.dhanuz.server-fo.plist",
   ]
+
+  caveats do
+    <<~EOS
+      Server-Fo is ad-hoc signed, not notarized, so macOS Gatekeeper will
+      block the first launch. Homebrew does not clear the download quarantine
+      flag for this cask.
+
+      To skip quarantine when installing, opt in explicitly:
+        brew install --cask --no-quarantine server-fo
+
+      If Server-Fo is already installed, approve it once instead:
+        System Settings → Privacy & Security → Open Anyway
+
+      Details: https://github.com/Dhivyadhanush/server-fo
+    EOS
+  end
 end

@@ -136,19 +136,14 @@ Mac  →  pi@<tailscale-ip> (Tailscale)  →  server1@<server-lan-ip> (LAN)
 ```shell
 brew tap Dhivyadhanush/tap
 brew trust Dhivyadhanush/tap   # Homebrew asks before loading third-party casks
-brew install --cask server-fo
+brew install --cask --no-quarantine server-fo
 open /Applications/Server-Fo.app
 ```
 
-The app signs itself ad-hoc, not notarised, so the cask clears the download
-quarantine flag after install. Without that, macOS 27 shows “Server-Fo.app Not
-Opened” and offers to move the app to the Trash. For a manual download of the
-release zip, clear the flag once (or use **System Settings → Privacy & Security
-→ Open Anyway**):
-
-```shell
-xattr -dr com.apple.quarantine /Applications/Server-Fo.app
-```
+The app is ad-hoc signed, not notarised, so macOS Gatekeeper will block a
+quarantined copy. The cask no longer clears the flag for you: either opt in
+explicitly with `--no-quarantine` as above, or install normally and approve once
+in **System Settings → Privacy & Security → Open Anyway**.
 
 Then open **Settings** (gear icon) and check:
 
@@ -369,9 +364,10 @@ activity log.
 `--sample` or wait for the next 5-minute sample; the app must be running.
 
 **“Server-Fo.app” Not Opened, or the app vanished after the dialog.** Gatekeeper
-moved the quarantined copy to the Trash. Reinstall with the current cask
-(`brew reinstall --cask server-fo`), which clears quarantine, or run the `xattr`
-command above. Nothing is wrong with the app or your data.
+moved the quarantined copy to the Trash. Reinstall with
+`brew reinstall --cask --no-quarantine server-fo`, or reinstall normally and
+approve it in **System Settings → Privacy & Security → Open Anyway**. Nothing is
+wrong with the app or your data.
 
 ## Releasing
 
